@@ -28,19 +28,25 @@ namespace WebAPI.Middleware
 			catch (ArgumentNullException ex)
 			{
 				await context.Response
-					.WithStatusCode(Status400BadRequest)
+					.WithStatusCode(Status404NotFound)
 					.WithJsonContent(ex.Message);
 			}
 			catch (ArgumentException ex)
 			{
 				await context.Response
-					.WithStatusCode(Status400BadRequest)
+					.WithStatusCode(Status404NotFound)
 					.WithJsonContent(ex.Message);
 			}
 			catch (DbUpdateException ex)
 			{
 				await context.Response
 					.WithStatusCode(Status409Conflict)
+					.WithJsonContent(ex.Message);
+			}
+			catch (InvalidOperationException ex)
+			{
+				await context.Response 
+					.WithStatusCode(Status404NotFound)
 					.WithJsonContent(ex.Message);
 			}
 		}

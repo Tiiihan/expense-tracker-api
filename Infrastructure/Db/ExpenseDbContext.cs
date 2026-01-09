@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Infrastructure.Db
 {
-	internal class ExpenseDbContext : DbContext
+	public class ExpenseDbContext : DbContext
 	{
 		public ExpenseDbContext(DbContextOptions<ExpenseDbContext> options) : base(options) { }
 

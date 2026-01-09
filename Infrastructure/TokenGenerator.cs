@@ -25,7 +25,7 @@ namespace Infrastructure
 		{
 			var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtOptions.Value.Key));
 			var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-			var claim = new[] { new Claim(ClaimTypes.Name, user.UserName) };
+			var claim = new[] { new Claim("userId", user.Id.ToString()), new Claim(ClaimTypes.Name, user.UserName) };
 
 			var token = new JwtSecurityToken(
 				issuer: _jwtOptions.Value.Issuer,
