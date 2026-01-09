@@ -13,6 +13,8 @@
 
 appsettings.Development.json
 
+.sonarqube
+
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 

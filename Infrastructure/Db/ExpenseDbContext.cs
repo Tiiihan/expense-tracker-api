@@ -33,6 +33,10 @@ namespace Infrastructure.Db
 				.HasForeignKey(c => c.UserId)
 				.OnDelete(DeleteBehavior.Cascade);
 
+			modelBuilder.Entity<User>()
+				.HasIndex(u => u.UserName)
+				.IsUnique();
+
 			modelBuilder.Entity<Expense>()
 				.HasOne(e => e.Category)
 				.WithMany(c => c.Expenses)
