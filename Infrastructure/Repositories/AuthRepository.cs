@@ -19,20 +19,10 @@ namespace Infrastructure.Repositories
 			return await _contextDb.Users.AsNoTracking().FirstOrDefaultAsync(u => u.UserName == userName);
 		}
 
-		public async Task<User> RegistrationUserAsync(User user)
+		public async Task RegistrationUserAsync(User user)
 		{
-			var userByName = _contextDb.Users.FirstOrDefault(u => u.UserName == user.UserName);
-			var userByPassword = _contextDb.Users.FirstOrDefault(u => u.Password == user.Password);
-
-			if (userByName is not null || userByPassword is not null)
-			{
-				throw new ArgumentException($"User with password or username {user.UserName} already exists.");
-			}
-
 			_contextDb.Users.Add(user);
 			await _contextDb.SaveChangesAsync();
-
-			return user;
 		}
 	}
 }

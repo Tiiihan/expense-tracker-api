@@ -10,6 +10,6 @@ namespace Application.Abstractions.Repositories
 	public interface IAuthRepository
 	{
 		Task<User> GetByUserNameAsync(string userName);
-		Task<User> RegistrationUserAsync(User user);
+		Task RegistrationUserAsync(User user);
 	}
 }

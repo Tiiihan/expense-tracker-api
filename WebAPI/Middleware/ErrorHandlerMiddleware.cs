@@ -1,4 +1,5 @@
-﻿using WebAPI.Configuration.Extensions;
+﻿using Microsoft.EntityFrameworkCore;
+using WebAPI.Configuration.Extensions;
 using static Microsoft.AspNetCore.Http.StatusCodes;
 
 namespace WebAPI.Middleware
@@ -34,6 +35,12 @@ namespace WebAPI.Middleware
 			{
 				await context.Response
 					.WithStatusCode(Status400BadRequest)
+					.WithJsonContent(ex.Message);
+			}
+			catch (DbUpdateException ex)
+			{
+				await context.Response
+					.WithStatusCode(Status409Conflict)
 					.WithJsonContent(ex.Message);
 			}
 		}
