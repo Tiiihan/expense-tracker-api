@@ -29,7 +29,7 @@ namespace Infrastructure.Services
 		{
 			var user = await _authRepository.GetByUserNameAsync(loginRequest.UserName);
 
-			if(user == null || !_passwordHash.VerifyPassword(loginRequest.Password, user.Password, user.Salt))
+			if (user == null || !_passwordHash.VerifyPassword(loginRequest.Password, user.Password, user.Salt))
 				throw new UnauthorizedAccessException("Invalid credentials");
 
 			var token = _tokenGenerator.GenerateToken(user);
@@ -39,23 +39,18 @@ namespace Infrastructure.Services
 
 		public async Task<RegistrationResponseDTO> RegistrationUserAsync(RegistrationDTO registrationUser)
 		{
-			if (registrationUser == null)
-			{
-				throw new ArgumentNullException("DTO can not be null");
-			}
+			var (hash, salt) = _passwordHash.HashPassword(registrationUser.Password);
 
-			var hashAndSalt = _passwordHash.HashPassword(registrationUser.Password);
-
-			var newUser = new User
+			var user = new User
 			{
 				UserName = registrationUser.UserName,
-				Password = hashAndSalt.hash,
-				Salt = hashAndSalt.salt
+				Password = hash,
+				Salt = salt
 			};
 
-			var registratedUser = await _authRepository.RegistrationUserAsync(newUser);
+			await _authRepository.RegistrationUserAsync(user);
 
-			return new RegistrationResponseDTO { UserName = registratedUser.UserName, Id = registratedUser.Id };
+			return new RegistrationResponseDTO { UserName = user.UserName, Id = user.Id };
 		}
 	}
 }

@@ -24,12 +24,7 @@ namespace WebAPI.Controllers
 
 			var registeredUser = await _authService.RegistrationUserAsync(newUser);
 
-			if (registeredUser != null)
-			{
-				return Ok(registeredUser);
-			}
-
-			return BadRequest();
+			return Ok(registeredUser);
 		}
 
 		[HttpPost("login")]
