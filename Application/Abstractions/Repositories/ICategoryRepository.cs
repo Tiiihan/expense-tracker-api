@@ -10,7 +10,6 @@ namespace Application.Abstractions.Repositories
 	public interface ICategoryRepository
 	{
 		Task CreateAsync(Category category);
-
 		Task<Category> GetByIdAsync(Guid id);
 		Task DeleteAsync(Category category);
 	}
