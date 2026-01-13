@@ -27,7 +27,7 @@ namespace Infrastructure.Services
 				UserId = userId,
 			};
 
-			await _repository.CreateAsync(newCategory);
+			await _repository.AddAsync(newCategory);
 
 			if (newCategory == null)
 				throw new InvalidOperationException("Category was not created");
@@ -44,7 +44,7 @@ namespace Infrastructure.Services
 				throw new InvalidOperationException($"Category with id: {id} does not exist");
 			}
 
-			await _repository.DeleteAsync(category);
+			await _repository.RemoveAsync(category);
 		}
 	}
 }

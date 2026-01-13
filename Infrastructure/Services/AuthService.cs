@@ -48,7 +48,7 @@ namespace Infrastructure.Services
 				Salt = salt
 			};
 
-			await _authRepository.RegistrationUserAsync(user);
+			await _authRepository.AddAsync(user);
 
 			return new RegistrationResponseDTO { UserName = user.UserName, Id = user.Id };
 		}

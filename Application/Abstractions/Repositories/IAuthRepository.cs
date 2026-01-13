@@ -7,9 +7,8 @@ using System.Threading.Tasks;
 
 namespace Application.Abstractions.Repositories
 {
-	public interface IAuthRepository
+	public interface IAuthRepository : IGenericRepository<User>
 	{
-		Task<User> GetByUserNameAsync(string userName);
-		Task RegistrationUserAsync(User user);
+		Task<User?> GetByUserNameAsync(string userName);
 	}
 }

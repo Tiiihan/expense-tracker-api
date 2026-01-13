@@ -32,7 +32,7 @@ namespace WebAPI.Controllers
 			return Ok();
 		}
 
-		[HttpPost("{id}")]
+		[HttpPost("delete_{id}")]
 		[Authorize]
 		public async Task<IActionResult> DeleteCategory(Guid id)
 		{

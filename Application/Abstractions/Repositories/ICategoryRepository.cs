@@ -7,10 +7,9 @@ using System.Threading.Tasks;
 
 namespace Application.Abstractions.Repositories
 {
-	public interface ICategoryRepository
+	public interface ICategoryRepository : IGenericRepository<Category>
 	{
-		Task CreateAsync(Category category);
-		Task<Category> GetByIdAsync(Guid id);
-		Task DeleteAsync(Category category);
+		Task<Category?> GetByIdAsync(Guid id);
+		Task<Category?> GetByNameAsync(string categoryName);
 	}
 }

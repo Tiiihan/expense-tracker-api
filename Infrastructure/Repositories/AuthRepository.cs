@@ -5,24 +5,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories
 {
-	internal class AuthRepository : IAuthRepository
+	public class AuthRepository : GenericRepository<User>, IAuthRepository
 	{
-		private readonly ExpenseDbContext _contextDb;
+		public AuthRepository(ExpenseDbContext _context) : base(_context) {}
 
-		public AuthRepository(ExpenseDbContext context)
-		{ 
-			_contextDb = context;
-		}
-
-		public async Task<User> GetByUserNameAsync(string userName)
+		public async Task<User?> GetByUserNameAsync(string userName)
 		{
-			return await _contextDb.Users.AsNoTracking().FirstOrDefaultAsync(u => u.UserName == userName);
-		}
-
-		public async Task RegistrationUserAsync(User user)
-		{
-			_contextDb.Users.Add(user);
-			await _contextDb.SaveChangesAsync();
+			return await _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.UserName == userName);
 		}
 	}
 }
