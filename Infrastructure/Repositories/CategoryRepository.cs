@@ -10,30 +10,18 @@ using System.Threading.Tasks;
 
 namespace Infrastructure.Repositories
 {
-	public class CategoryRepository : ICategoryRepository
+	public class CategoryRepository : GenericRepository<Category>, ICategoryRepository
 	{
-		private readonly ExpenseDbContext _context;
+		public CategoryRepository(ExpenseDbContext context) : base(context) { }
 
-		public CategoryRepository(ExpenseDbContext context)
-		{
-			_context = context;
-		}
-
-		public async Task CreateAsync(Category category)
-		{
-			_context.Categories.Add(category);
-			await _context.SaveChangesAsync();
-		}
-
-		public async Task<Category> GetByIdAsync(Guid id)
+		public async Task<Category?> GetByIdAsync(Guid id)
 		{
 			return await _context.Categories.AsNoTracking().FirstOrDefaultAsync(c => c.Id == id);
 		}
 
-		public async Task DeleteAsync(Category category)
+		public async Task<Category?> GetByNameAsync(string categoryName)
 		{
-			_context.Categories.Remove(category);
-			await _context.SaveChangesAsync();
+			return await _context.Categories.AsNoTracking().FirstOrDefaultAsync(c => c.CategoryName == categoryName);
 		}
 	}
 }

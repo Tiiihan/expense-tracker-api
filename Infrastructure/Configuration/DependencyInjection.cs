@@ -27,10 +27,14 @@ namespace Infrastructure.Configuration
 
 			services.AddScoped<IPasswordHelper, PasswordHelper>();
 			services.AddScoped<ITokenGenerator, TokenGenerator>();
-			services.AddScoped<IAuthService, AuthService>();
+
 			services.AddScoped<IAuthRepository, AuthRepository>();
 			services.AddScoped<ICategoryRepository, CategoryRepository>();
+			services.AddScoped<IExpenseRepository, ExpenseRepository>();
+
+			services.AddScoped<IAuthService, AuthService>();
 			services.AddScoped<ICategoryService, CategoryService>();
+			services.AddScoped<IExpenseService, ExpenseService>();
 
 			services.AddOptions<JwtConfigurationOptions>().BindConfiguration("JwtConfiguration");
 

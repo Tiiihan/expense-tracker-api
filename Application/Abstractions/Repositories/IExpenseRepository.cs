@@ -8,12 +8,10 @@ using System.Threading.Tasks;
 
 namespace Application.Abstractions.Repositories
 {
-	public interface IExpenseRepository
+	public interface IExpenseRepository : IGenericRepository<Expense>
 	{
-		Task AddAsync(Expense expense);
-		Task<IEnumerable<Expense>> GetAllByUserIdAsync(Guid userId);
-		Task<IEnumerable<Expense>> GetByCategoryAsync(string categoryName);
-		Task<IEnumerable<Expense>> GetOverTimeAsync(DateTime from, DateTime to);
-		Task RemoveAsync(Expense expense);
+		Task<IEnumerable<Expense>?> GetAllByUserIdAsync(Guid userId);
+		Task<IEnumerable<Expense>?> GetByCategoryAsync(string categoryName);
+		Task<IEnumerable<Expense>?> GetOverTimeAsync(DateTime from, DateTime to);
 	}
 }
