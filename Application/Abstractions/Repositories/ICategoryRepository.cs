@@ -9,7 +9,7 @@ namespace Application.Abstractions.Repositories
 {
 	public interface ICategoryRepository : IGenericRepository<Category>
 	{
-		Task<Category?> GetByIdAsync(Guid id);
+		Task<Category?> GetByIdAsync(Guid id, Guid userId);
 		Task<Category?> GetByNameAsync(string categoryName, Guid userId);
 	}
 }

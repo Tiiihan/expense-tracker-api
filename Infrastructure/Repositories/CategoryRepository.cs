@@ -14,9 +14,9 @@ namespace Infrastructure.Repositories
 	{
 		public CategoryRepository(ExpenseDbContext context) : base(context) { }
 
-		public async Task<Category?> GetByIdAsync(Guid id)
+		public async Task<Category?> GetByIdAsync(Guid id, Guid userId)
 		{
-			return await _context.Categories.AsNoTracking().FirstOrDefaultAsync(c => c.Id == id);
+			return await _context.Categories.AsNoTracking().FirstOrDefaultAsync(c => c.Id == id && c.UserId == userId);
 		}
 
 		public async Task<Category?> GetByNameAsync(string categoryName, Guid userId)

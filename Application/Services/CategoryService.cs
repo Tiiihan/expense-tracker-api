@@ -1,6 +1,7 @@
 ﻿using Application.Abstractions.Repositories;
 using Application.Abstractions.Services;
 using Application.DTOs;
+using AutoMapper;
 using Domain.Entity;
 using System;
 using System.Collections.Generic;
@@ -13,10 +14,12 @@ namespace Infrastructure.Services
 	public class CategoryService : ICategoryService
 	{
 		private readonly ICategoryRepository _repository;
+		private readonly IMapper _mapper;
 
-		public CategoryService(ICategoryRepository categoryRepository)
+		public CategoryService(ICategoryRepository categoryRepository, IMapper mapper)
 		{ 
 			_repository = categoryRepository;
+			_mapper = mapper;
 		}
 
 		public async Task<CategoryResponseDto> CreateAsync(CategoryDto dto, Guid userId)
@@ -26,20 +29,17 @@ namespace Infrastructure.Services
 			if (existing != null)
 				throw new InvalidOperationException("Category already exist");
 
-			var newCategory = new Category
-			{
-				CategoryName = dto.CategoryName,
-				UserId = userId,
-			};
+			var newCategory = this._mapper.Map<Category>(dto);
+			newCategory.UserId = userId;
 
 			await _repository.AddAsync(newCategory);
 
-			return new CategoryResponseDto { CategoryId = newCategory.Id };
+			return this._mapper.Map<CategoryResponseDto>(newCategory);
 		}
 
 		public async Task DeleteAsync(Guid categoryId, Guid userId)
 		{
-			var category = await _repository.GetByIdAsync(categoryId) ??
+			var category = await _repository.GetByIdAsync(categoryId, userId) ??
 				throw new InvalidOperationException("There is no such category");
 
 			if (category.UserId != userId)

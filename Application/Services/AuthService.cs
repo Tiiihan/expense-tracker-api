@@ -2,6 +2,7 @@
 using Application.Abstractions.Repositories;
 using Application.Abstractions.Services;
 using Application.DTOs;
+using AutoMapper;
 using Domain.Entity;
 using Microsoft.Extensions.Options;
 using System;
@@ -17,12 +18,14 @@ namespace Infrastructure.Services
 		private readonly IPasswordHelper _passwordHash;
 		private readonly ITokenGenerator _tokenGenerator;
 		private readonly IAuthRepository _authRepository;
+		private readonly IMapper _mapper;
 
-		public AuthService(IPasswordHelper passwordHash, ITokenGenerator tokenGenerator, IAuthRepository authRepository)
+		public AuthService(IPasswordHelper passwordHash, ITokenGenerator tokenGenerator, IAuthRepository authRepository, IMapper mapper)
 		{
 			_passwordHash = passwordHash;
 			_tokenGenerator = tokenGenerator;
 			_authRepository = authRepository;
+			_mapper = mapper;
 		}
 
 		public async Task<LoginResponseDto> LoginUserAsync(LoginDto loginRequest)
@@ -34,23 +37,24 @@ namespace Infrastructure.Services
 
 			var token = _tokenGenerator.GenerateToken(user);
 
-			return new LoginResponseDto { UserId = user.Id, UserName = user.UserName, JWTToken = token };
+			var response = this._mapper.Map<LoginResponseDto>(user);
+			response.JWTToken = token;
+
+			return response;
 		}
 
 		public async Task<RegistrationResponseDto> RegistrationUserAsync(RegistrationDto registrationUser)
 		{
+			var user = this._mapper.Map<User>(registrationUser);
+
 			var (hash, salt) = _passwordHash.HashPassword(registrationUser.Password);
 
-			var user = new User
-			{
-				UserName = registrationUser.UserName,
-				Password = hash,
-				Salt = salt
-			};
+			user.Salt = salt;
+			user.Password = hash;
 
 			await _authRepository.AddAsync(user);
 
-			return new RegistrationResponseDto { UserName = user.UserName, Id = user.Id };
+			return this._mapper.Map<RegistrationResponseDto>(user);
 		}
 	}
 }
