@@ -3,6 +3,7 @@ using Application.Abstractions.Repositories;
 using Application.Abstractions.Services;
 using Domain.Entity;
 using Infrastructure.Db;
+using Infrastructure.Identity;
 using Infrastructure.Repositories;
 using Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -31,10 +32,6 @@ namespace Infrastructure.Configuration
 			services.AddScoped<IAuthRepository, AuthRepository>();
 			services.AddScoped<ICategoryRepository, CategoryRepository>();
 			services.AddScoped<IExpenseRepository, ExpenseRepository>();
-
-			services.AddScoped<IAuthService, AuthService>();
-			services.AddScoped<ICategoryService, CategoryService>();
-			services.AddScoped<IExpenseService, ExpenseService>();
 
 			services.AddScoped<IUserContext, UserContext>();
 

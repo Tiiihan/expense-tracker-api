@@ -1,3 +1,4 @@
+using Application;
 using Infrastructure.Configuration;
 using WebAPI.Middleware;
 
@@ -7,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddApplication();
 builder.Services.AddInfrustructure(builder.Configuration);
 
 builder.Services.AddSwaggerGen(c =>
