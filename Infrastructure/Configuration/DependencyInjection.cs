@@ -36,6 +36,8 @@ namespace Infrastructure.Configuration
 			services.AddScoped<ICategoryService, CategoryService>();
 			services.AddScoped<IExpenseService, ExpenseService>();
 
+			services.AddScoped<IUserContext, UserContext>();
+
 			services.AddOptions<JwtConfigurationOptions>().BindConfiguration("JwtConfiguration");
 
 			var key = configuration.GetValue<string>("JwtConfiguration:Key");

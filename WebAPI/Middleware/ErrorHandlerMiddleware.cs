@@ -46,7 +46,7 @@ namespace WebAPI.Middleware
 			catch (InvalidOperationException ex)
 			{
 				await context.Response 
-					.WithStatusCode(Status404NotFound)
+					.WithStatusCode(Status400BadRequest)
 					.WithJsonContent(ex.Message);
 			}
 		}

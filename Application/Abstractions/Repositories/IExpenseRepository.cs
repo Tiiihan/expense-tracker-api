@@ -10,8 +10,9 @@ namespace Application.Abstractions.Repositories
 {
 	public interface IExpenseRepository : IGenericRepository<Expense>
 	{
-		Task<IEnumerable<Expense>?> GetAllByUserIdAsync(Guid userId);
-		Task<IEnumerable<Expense>?> GetByCategoryAsync(string categoryName);
-		Task<IEnumerable<Expense>?> GetOverTimeAsync(DateTime from, DateTime to);
+		Task<IEnumerable<Expense>> GetAllByUserIdAsync(Guid userId);
+		Task<IEnumerable<Expense>> GetByCategoryAsync(string categoryName, Guid userId);
+		Task<IEnumerable<Expense>> GetOverTimeAsync(DateTime from, DateTime to, Guid userId);
+		Task<Expense?> GetByIdAsync(Guid expenseId, Guid userId);
 	}
 }

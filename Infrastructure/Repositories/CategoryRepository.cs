@@ -19,9 +19,9 @@ namespace Infrastructure.Repositories
 			return await _context.Categories.AsNoTracking().FirstOrDefaultAsync(c => c.Id == id);
 		}
 
-		public async Task<Category?> GetByNameAsync(string categoryName)
+		public async Task<Category?> GetByNameAsync(string categoryName, Guid userId)
 		{
-			return await _context.Categories.AsNoTracking().FirstOrDefaultAsync(c => c.CategoryName == categoryName);
+			return await _context.Categories.AsNoTracking().FirstOrDefaultAsync(c => c.UserId == userId && c.CategoryName == categoryName);
 		}
 	}
 }

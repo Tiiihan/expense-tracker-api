@@ -14,19 +14,24 @@ namespace Infrastructure.Repositories
 	{
 		public ExpenseRepository(ExpenseDbContext context) : base(context) { }
 
-		public async Task<IEnumerable<Expense>?> GetAllByUserIdAsync(Guid userId)
+		public async Task<IEnumerable<Expense>> GetAllByUserIdAsync(Guid userId)
 		{
 			return await _context.Expenses.AsNoTracking().Include(c => c.Category).Where(e => e.UserId == userId).ToListAsync();
 		}
 
-		public async Task<IEnumerable<Expense>?> GetByCategoryAsync(string categoryName)
+		public async Task<IEnumerable<Expense>> GetByCategoryAsync(string categoryName, Guid userId)
 		{
-			return await _context.Expenses.AsNoTracking().Where(e => e.Category.CategoryName == categoryName).ToListAsync();
+			return await _context.Expenses.AsNoTracking().Include(c => c.Category).Where(e => e.UserId == userId && e.Category.CategoryName == categoryName).ToListAsync();
 		}
 
-		public async Task<IEnumerable<Expense>?> GetOverTimeAsync(DateTime from, DateTime to)
+		public async Task<IEnumerable<Expense>> GetOverTimeAsync(DateTime from, DateTime to, Guid userId)
 		{
-			return await _context.Expenses.AsNoTracking().Where(e => e.ExpenseDate >= from && e.ExpenseDate <= to).ToListAsync();
+			return await _context.Expenses.AsNoTracking().Include(c => c.Category).Where(e => e.UserId == userId && e.ExpenseDate >= from && e.ExpenseDate <= to).ToListAsync();
+		}
+
+		public async Task<Expense?> GetByIdAsync(Guid expenseId, Guid userId)
+		{
+			return await _context.Expenses.AsNoTracking().Include(c => c.Category).FirstOrDefaultAsync(e => e.Id == expenseId && e.UserId == userId);
 		}
 	}
 }

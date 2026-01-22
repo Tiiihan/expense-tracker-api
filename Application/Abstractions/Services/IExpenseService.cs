@@ -9,11 +9,11 @@ namespace Application.Abstractions.Services
 {
 	public interface IExpenseService
 	{
-		Task CreateAsync(ExpenseDTO dto, Guid userId);
+		Task CreateAsync(CreateExpenseDto dto, Guid userId);
 		Task<IEnumerable<ExpenseResponseDTO>> GetAllAsync(Guid userId);
-		Task<IEnumerable<ExpenseResponseDTO>> GetByCategory(string categoryName);
-		Task<IEnumerable<ExpenseResponseDTO>> GetOverTimeAsync(DateTime from, DateTime to);
-		Task<ExpenseResponseDTO> UpdateAsync(ExpenseDTO dto);
-		Task DeleteAsync(ExpenseDTO dto);
+		Task<IEnumerable<ExpenseResponseDTO>> GetByCategory(string categoryName, Guid userId);
+		Task<IEnumerable<ExpenseAnalyticDto>> GetOverTimeAsync(DateTime from, DateTime to, Guid userId);
+		Task<ExpenseResponseDTO> UpdateAsync(UpdateExpenseDto dto, Guid userId);
+		Task DeleteAsync(Guid expenseId, Guid userId);
 	}
 }

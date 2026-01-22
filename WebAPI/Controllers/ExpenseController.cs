@@ -1,5 +1,8 @@
-﻿using Application.Abstractions.Services;
+﻿using Application.Abstractions;
+using Application.Abstractions.Services;
 using Application.DTOs;
+using Domain.Entity;
+using Infrastructure;
 using Infrastructure.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -13,61 +16,57 @@ namespace WebAPI.Controllers
 	public class ExpenseController : ControllerBase
 	{
 		private readonly IExpenseService _expenseService;
+		private readonly IUserContext _userContext;
 
-		public ExpenseController(IExpenseService expenseService)
+		public ExpenseController(IExpenseService expenseService, IUserContext userContext)
 		{
 			_expenseService = expenseService;
+			_userContext = userContext;
 		}
 
-		[HttpPost("add")]
+		[HttpPost]
 		[Authorize]
-		public async Task<IActionResult> CreateExpense([FromBody] ExpenseDTO dto)
+		public async Task<IActionResult> CreateExpense([FromBody] CreateExpenseDto dto)
 		{
-			var id = HttpContext.User.FindFirstValue("userId");
+			await _expenseService.CreateAsync(dto, _userContext.UserId);
 
-			if (Guid.TryParse(id, out Guid userId))
-			{
-				await _expenseService.CreateAsync(dto, userId);
-				return Ok();
-			}
-
-			return Unauthorized();
+			return Created();
 		}
 
-		[HttpGet("get_expense_by_userId")]
+		[HttpGet]
 		[Authorize]
 		public async Task<IActionResult> GetExpenseByUserId()
 		{
-			var id = HttpContext.User.FindFirstValue("userId");
-
-			if (Guid.TryParse(id, out Guid userId))
-			{
-				return Ok(await _expenseService.GetAllAsync(userId));
-			}
-
-			return Unauthorized();
+			return Ok(await _expenseService.GetAllAsync(_userContext.UserId));
 		}
 
-		[HttpGet("get_expense_by_category")]
+		[HttpGet("by-category/{categoryName}")]
 		[Authorize]
-		public async Task<IActionResult> GetExpenseByCategory([FromBody] string categoryName)
+		public async Task<IActionResult> GetExpenseByCategory(string categoryName)
 		{
-			return Ok(await _expenseService.GetByCategory(categoryName));
+			return Ok(await _expenseService.GetByCategory(categoryName, _userContext.UserId));
 		}
 
-		[HttpPut("update")]
+		[HttpGet("period")]
 		[Authorize]
-		public async Task<IActionResult> Update([FromBody] ExpenseDTO expense)
+		public async Task<IActionResult> GetExpenseOverTime([FromQuery] DateTime startDate, [FromQuery] DateTime endDate)
 		{
-			return Ok(await _expenseService.UpdateAsync(expense));
+			return Ok(await _expenseService.GetOverTimeAsync(startDate, endDate, _userContext.UserId));
 		}
 
-		[HttpDelete]
+		[HttpPut]
 		[Authorize]
-		public async Task<IActionResult> Delete([FromBody] ExpenseDTO expense)
+		public async Task<IActionResult> Update([FromBody] UpdateExpenseDto expense)
 		{
-			await _expenseService.DeleteAsync(expense);
-			return Ok();
+			return Ok(await _expenseService.UpdateAsync(expense, _userContext.UserId));
+		}
+
+		[HttpDelete("{expenseId}")]
+		[Authorize]
+		public async Task<IActionResult> Delete(Guid expenseId)
+		{
+			await _expenseService.DeleteAsync(expenseId, _userContext.UserId);
+			return NoContent();
 		}
 	}
 }

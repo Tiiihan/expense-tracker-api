@@ -10,6 +10,6 @@ namespace Application.Abstractions.Services
 	public interface ICategoryService
 	{
 		Task<CategoryResponseDTO> CreateAsync(CategoryDTO dto, Guid userId);
-		Task DeleteAsync(Guid id);
+		Task DeleteAsync(Guid categoryId, Guid userId);
 	}
 }

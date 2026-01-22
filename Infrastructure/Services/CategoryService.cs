@@ -21,6 +21,11 @@ namespace Infrastructure.Services
 
 		public async Task<CategoryResponseDTO> CreateAsync(CategoryDTO dto, Guid userId)
 		{
+			var existing = await _repository.GetByNameAsync(dto.CategoryName, userId);
+
+			if (existing != null)
+				throw new InvalidOperationException("Category already exist");
+
 			var newCategory = new Category
 			{
 				CategoryName = dto.CategoryName,
@@ -29,20 +34,16 @@ namespace Infrastructure.Services
 
 			await _repository.AddAsync(newCategory);
 
-			if (newCategory == null)
-				throw new InvalidOperationException("Category was not created");
-
 			return new CategoryResponseDTO { CategoryId = newCategory.Id };
 		}
 
-		public async Task DeleteAsync(Guid id)
+		public async Task DeleteAsync(Guid categoryId, Guid userId)
 		{
-			var category = await _repository.GetByIdAsync(id);
+			var category = await _repository.GetByIdAsync(categoryId) ??
+				throw new InvalidOperationException("There is no such category");
 
-			if (category == null)
-			{
-				throw new InvalidOperationException($"Category with id: {id} does not exist");
-			}
+			if (category.UserId != userId)
+				throw new UnauthorizedAccessException("You have no access");
 
 			await _repository.RemoveAsync(category);
 		}

@@ -1,4 +1,5 @@
-﻿using Application.Abstractions.Services;
+﻿using Application.Abstractions;
+using Application.Abstractions.Services;
 using Application.DTOs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -12,32 +13,27 @@ namespace WebAPI.Controllers
 	public class CategoryController : ControllerBase
 	{
 		private readonly ICategoryService _categoryService;
+		private readonly IUserContext _userContext;
 
-		public CategoryController(ICategoryService categoryService)
+		public CategoryController(ICategoryService categoryService, IUserContext userContext)
 		{
 			_categoryService = categoryService;
+			_userContext = userContext;
 		}
 
-		[HttpPost("create")]
+		[HttpPost]
 		[Authorize]
 		public async Task<IActionResult> CreateCategory([FromBody] CategoryDTO dto)
 		{
-			var id = HttpContext.User.FindFirstValue("userId");
-
-			if (Guid.TryParse(id, out Guid userId))
-			{
-				return Ok(await _categoryService.CreateAsync(dto, userId));
-			}
-			
-			return Ok();
+			return Ok(await _categoryService.CreateAsync(dto, _userContext.UserId));
 		}
 
-		[HttpPost("delete_{id}")]
+		[HttpDelete("{categoryId}")]
 		[Authorize]
-		public async Task<IActionResult> DeleteCategory(Guid id)
+		public async Task<IActionResult> DeleteCategory(Guid categoryId)
 		{
-			await _categoryService.DeleteAsync(id);
-			
+			await _categoryService.DeleteAsync(categoryId, _userContext.UserId);
+
 			return NoContent();
 		}
 	}

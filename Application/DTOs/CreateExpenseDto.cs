@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Application.DTOs
 {
-	public class ExpenseDTO
+	public class CreateExpenseDto
 	{
 		[Required]
 		public decimal Amount { get; set; }
