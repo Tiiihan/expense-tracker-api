@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Application.DTOs
 {
-	public class CategoryDTO
+	public class CategoryDto
 	{
 		[Required]
 		[StringLength(100, ErrorMessage = "Category name must have less then 100 characters")]

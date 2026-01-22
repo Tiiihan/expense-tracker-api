@@ -3,7 +3,6 @@ using Application.Abstractions.Services;
 using Application.DTOs;
 using Domain.Entity;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -41,11 +40,11 @@ namespace Infrastructure.Services
 			await _expenseRepository.AddAsync(expense);
 		}
 
-		public async Task<IEnumerable<ExpenseResponseDTO>> GetAllAsync(Guid userId)
+		public async Task<IEnumerable<ExpenseResponseDto>> GetAllAsync(Guid userId)
 		{
 			var expenses = await _expenseRepository.GetAllByUserIdAsync(userId);
 
-			return expenses.Select(e => new ExpenseResponseDTO
+			return expenses.Select(e => new ExpenseResponseDto
 			{
 				Id = e.Id,
 				Amount = e.Amount,
@@ -54,7 +53,7 @@ namespace Infrastructure.Services
 			});
 		}
 
-		public async Task<IEnumerable<ExpenseResponseDTO>> GetByCategory(string categoryName, Guid userId)
+		public async Task<IEnumerable<ExpenseResponseDto>> GetByCategory(string categoryName, Guid userId)
 		{
 			var expenses = await _expenseRepository.GetByCategoryAsync(categoryName, userId);
 
@@ -62,7 +61,7 @@ namespace Infrastructure.Services
 				throw new InvalidOperationException("No expenses for this category");
 
 
-			return expenses.Select(e => new ExpenseResponseDTO
+			return expenses.Select(e => new ExpenseResponseDto
 			{
 				Id = e.Id,
 				Amount = e.Amount,
@@ -92,7 +91,7 @@ namespace Infrastructure.Services
 								   });
 		}
 
-		public async Task<ExpenseResponseDTO> UpdateAsync(UpdateExpenseDto dto, Guid userId)
+		public async Task<ExpenseResponseDto> UpdateAsync(UpdateExpenseDto dto, Guid userId)
 		{
 			var expense = await _expenseRepository.GetByIdAsync(dto.Id, userId) ??
 				throw new InvalidOperationException("There is no such expense");
@@ -109,7 +108,7 @@ namespace Infrastructure.Services
 
 			await _expenseRepository.UpdateAsync(expense);
 
-			return new ExpenseResponseDTO
+			return new ExpenseResponseDto
 			{
 				Id = expense.Id,
 				Amount = expense.Amount,

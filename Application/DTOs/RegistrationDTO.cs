@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Application.DTOs
 {
-	public class RegistrationDTO
+	public class RegistrationDto
 	{
 		[Required(ErrorMessage = "UserName is required.")]
 		[MinLength(2, ErrorMessage = "UserName must be at least 2 characters.")]

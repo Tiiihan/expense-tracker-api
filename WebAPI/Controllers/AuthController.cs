@@ -17,7 +17,7 @@ namespace WebAPI.Controllers
 		}
 
 		[HttpPost("registration")]
-		public async Task<IActionResult> Registration([FromBody] RegistrationDTO newUser)
+		public async Task<IActionResult> Registration([FromBody] RegistrationDto newUser)
 		{
 			if (!ModelState.IsValid)
 				return BadRequest(ModelState);
@@ -28,7 +28,7 @@ namespace WebAPI.Controllers
 		}
 
 		[HttpPost("login")]
-		public async Task<IActionResult> Login([FromBody] LoginDTO user)
+		public async Task<IActionResult> Login([FromBody] LoginDto user)
 		{
 			var result = await _authService.LoginUserAsync(user);
 

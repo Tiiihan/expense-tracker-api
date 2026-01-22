@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Application.DTOs
 {
-	public class LoginResponseDTO
+	public class LoginResponseDto
 	{
 		public Guid UserId { get; set; }
 		public string UserName { get; set; }

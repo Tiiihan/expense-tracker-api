@@ -23,7 +23,7 @@ namespace WebAPI.Controllers
 
 		[HttpPost]
 		[Authorize]
-		public async Task<IActionResult> CreateCategory([FromBody] CategoryDTO dto)
+		public async Task<IActionResult> CreateCategory([FromBody] CategoryDto dto)
 		{
 			return Ok(await _categoryService.CreateAsync(dto, _userContext.UserId));
 		}

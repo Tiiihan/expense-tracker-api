@@ -5,7 +5,6 @@ using Domain.Entity;
 using Infrastructure.Db;
 using Infrastructure.Identity;
 using Infrastructure.Repositories;
-using Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

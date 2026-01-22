@@ -19,7 +19,7 @@ namespace Infrastructure.Services
 			_repository = categoryRepository;
 		}
 
-		public async Task<CategoryResponseDTO> CreateAsync(CategoryDTO dto, Guid userId)
+		public async Task<CategoryResponseDto> CreateAsync(CategoryDto dto, Guid userId)
 		{
 			var existing = await _repository.GetByNameAsync(dto.CategoryName, userId);
 
@@ -34,7 +34,7 @@ namespace Infrastructure.Services
 
 			await _repository.AddAsync(newCategory);
 
-			return new CategoryResponseDTO { CategoryId = newCategory.Id };
+			return new CategoryResponseDto { CategoryId = newCategory.Id };
 		}
 
 		public async Task DeleteAsync(Guid categoryId, Guid userId)

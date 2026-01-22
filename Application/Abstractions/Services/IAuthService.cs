@@ -9,7 +9,7 @@ namespace Application.Abstractions.Services
 {
 	public interface IAuthService
 	{
-		Task<LoginResponseDTO> LoginUserAsync(LoginDTO loginRequest);
-		Task<RegistrationResponseDTO> RegistrationUserAsync(RegistrationDTO registrationUser);
+		Task<LoginResponseDto> LoginUserAsync(LoginDto loginRequest);
+		Task<RegistrationResponseDto> RegistrationUserAsync(RegistrationDto registrationUser);
 	}
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Application.DTOs
 {
-	public class ExpenseResponseDTO
+	public class ExpenseResponseDto
 	{
 		public Guid Id { get; set; }
 		public decimal Amount { get; set; }

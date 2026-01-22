@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Application.DTOs
 {
-	public class CategoryResponseDTO
+	public class CategoryResponseDto
 	{
 		public Guid CategoryId { get; set; }
 	}

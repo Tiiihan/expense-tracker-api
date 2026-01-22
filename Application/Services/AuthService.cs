@@ -25,7 +25,7 @@ namespace Infrastructure.Services
 			_authRepository = authRepository;
 		}
 
-		public async Task<LoginResponseDTO> LoginUserAsync(LoginDTO loginRequest)
+		public async Task<LoginResponseDto> LoginUserAsync(LoginDto loginRequest)
 		{
 			var user = await _authRepository.GetByUserNameAsync(loginRequest.UserName);
 
@@ -34,10 +34,10 @@ namespace Infrastructure.Services
 
 			var token = _tokenGenerator.GenerateToken(user);
 
-			return new LoginResponseDTO { UserId = user.Id, UserName = user.UserName, JWTToken = token };
+			return new LoginResponseDto { UserId = user.Id, UserName = user.UserName, JWTToken = token };
 		}
 
-		public async Task<RegistrationResponseDTO> RegistrationUserAsync(RegistrationDTO registrationUser)
+		public async Task<RegistrationResponseDto> RegistrationUserAsync(RegistrationDto registrationUser)
 		{
 			var (hash, salt) = _passwordHash.HashPassword(registrationUser.Password);
 
@@ -50,7 +50,7 @@ namespace Infrastructure.Services
 
 			await _authRepository.AddAsync(user);
 
-			return new RegistrationResponseDTO { UserName = user.UserName, Id = user.Id };
+			return new RegistrationResponseDto { UserName = user.UserName, Id = user.Id };
 		}
 	}
 }
