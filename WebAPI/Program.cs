@@ -1,6 +1,7 @@
 using Application;
 using Infrastructure.Configuration;
 using WebAPI.Middleware;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,6 +37,15 @@ builder.Services.AddSwaggerGen(c =>
 			new string[] { }
 		}
 	});
+});
+
+Log.Logger = new LoggerConfiguration()
+	.WriteTo.File("logs/log-.txt", rollingInterval: RollingInterval.Day)
+	.CreateLogger();
+
+builder.Host.UseSerilog((context, configuration) =>
+{
+	configuration.ReadFrom.Configuration(context.Configuration);
 });
 
 var app = builder.Build();

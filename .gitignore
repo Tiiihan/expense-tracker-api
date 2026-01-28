@@ -12,6 +12,7 @@
 *.env
 
 appsettings.Development.json
+logs/
 
 .sonarqube
 

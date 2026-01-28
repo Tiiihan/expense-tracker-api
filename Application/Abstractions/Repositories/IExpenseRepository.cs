@@ -1,4 +1,5 @@
-﻿using Domain.Entity;
+﻿using Application.DTOs;
+using Domain.Entity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -12,7 +13,7 @@ namespace Application.Abstractions.Repositories
 	{
 		Task<IEnumerable<Expense>> GetAllByUserIdAsync(Guid userId);
 		Task<IEnumerable<Expense>> GetByCategoryAsync(string categoryName, Guid userId);
-		Task<IEnumerable<Expense>> GetOverTimeAsync(DateTime from, DateTime to, Guid userId);
+		Task<IEnumerable<CategoryStatDto>> GetOverTimeAsync(DateTime from, DateTime to, Guid userId);
 		Task<Expense?> GetByIdAsync(Guid expenseId, Guid userId);
 	}
 }

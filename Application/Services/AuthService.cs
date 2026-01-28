@@ -4,6 +4,7 @@ using Application.Abstractions.Services;
 using Application.DTOs;
 using AutoMapper;
 using Domain.Entity;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
@@ -19,21 +20,28 @@ namespace Infrastructure.Services
 		private readonly ITokenGenerator _tokenGenerator;
 		private readonly IAuthRepository _authRepository;
 		private readonly IMapper _mapper;
+		private readonly ILogger<AuthService> _logger;
 
-		public AuthService(IPasswordHelper passwordHash, ITokenGenerator tokenGenerator, IAuthRepository authRepository, IMapper mapper)
+		public AuthService(IPasswordHelper passwordHash, ITokenGenerator tokenGenerator, IAuthRepository authRepository, IMapper mapper, ILogger<AuthService> logger)
 		{
 			_passwordHash = passwordHash;
 			_tokenGenerator = tokenGenerator;
 			_authRepository = authRepository;
 			_mapper = mapper;
+			_logger = logger;
 		}
 
 		public async Task<LoginResponseDto> LoginUserAsync(LoginDto loginRequest)
 		{
+			_logger.LogInformation("Login attempt for user {UserName}", loginRequest.UserName);
+
 			var user = await _authRepository.GetByUserNameAsync(loginRequest.UserName);
 
 			if (user == null || !_passwordHash.VerifyPassword(loginRequest.Password, user.Password, user.Salt))
+			{
+				_logger.LogWarning("Failed login for {UserName}", loginRequest.UserName);
 				throw new UnauthorizedAccessException("Invalid credentials");
+			}
 
 			var token = _tokenGenerator.GenerateToken(user);
 

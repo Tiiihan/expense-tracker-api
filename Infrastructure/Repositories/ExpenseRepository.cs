@@ -1,4 +1,5 @@
 ﻿using Application.Abstractions.Repositories;
+using Application.DTOs;
 using Domain.Entity;
 using Infrastructure.Db;
 using Microsoft.EntityFrameworkCore;
@@ -24,9 +25,17 @@ namespace Infrastructure.Repositories
 			return await _context.Expenses.AsNoTracking().Include(c => c.Category).Where(e => e.UserId == userId && e.Category.CategoryName == categoryName).ToListAsync();
 		}
 
-		public async Task<IEnumerable<Expense>> GetOverTimeAsync(DateTime from, DateTime to, Guid userId)
+		public async Task<IEnumerable<CategoryStatDto>> GetOverTimeAsync(DateTime from, DateTime to, Guid userId)
 		{
-			return await _context.Expenses.AsNoTracking().Include(c => c.Category).Where(e => e.UserId == userId && e.ExpenseDate >= from && e.ExpenseDate <= to).ToListAsync();
+			return await _context.Expenses.AsNoTracking()
+										  .Where(e => e.UserId == userId && e.ExpenseDate >= from && e.ExpenseDate <= to)
+										  .GroupBy(e => e.CategoryId)
+										  .Select(group => new CategoryStatDto
+										  { 
+											  CategoryName = group.First().Category.CategoryName,
+											  TotalAmount = group.Sum(e => e.Amount)
+										  })
+										  .ToListAsync();
 		}
 
 		public async Task<Expense?> GetByIdAsync(Guid expenseId, Guid userId)
