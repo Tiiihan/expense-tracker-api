@@ -30,6 +30,9 @@ namespace WebAPI.Controllers
 		[HttpPost("login")]
 		public async Task<IActionResult> Login([FromBody] LoginDto user)
 		{
+			if(!ModelState.IsValid)
+				return BadRequest(ModelState);
+
 			var result = await _authService.LoginUserAsync(user);
 
 			return Ok(result);

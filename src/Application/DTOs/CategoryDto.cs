@@ -11,6 +11,6 @@ namespace Application.DTOs
 	{
 		[Required]
 		[StringLength(100, ErrorMessage = "Category name must have less then 100 characters")]
-		public string CategoryName { get; set; }
+		public string CategoryName { get; set; } = null!;
 	}
 }
