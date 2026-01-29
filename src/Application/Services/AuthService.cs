@@ -12,7 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Infrastructure.Services
+namespace Application.Services
 {
 	public class AuthService : IAuthService
 	{
@@ -45,7 +45,7 @@ namespace Infrastructure.Services
 
 			var token = _tokenGenerator.GenerateToken(user);
 
-			var response = this._mapper.Map<LoginResponseDto>(user);
+			var response = _mapper.Map<LoginResponseDto>(user);
 			response.JWTToken = token;
 
 			return response;
@@ -53,7 +53,15 @@ namespace Infrastructure.Services
 
 		public async Task<RegistrationResponseDto> RegistrationUserAsync(RegistrationDto registrationUser)
 		{
-			var user = this._mapper.Map<User>(registrationUser);
+			var existingUser = await _authRepository.GetByUserNameAsync(registrationUser.UserName);
+
+			if (existingUser != null)
+			{
+				_logger.LogWarning("Registration attempt with existing username: {UserName}", registrationUser.UserName);
+				throw new InvalidOperationException("Username already exists");
+			}
+
+			var user = _mapper.Map<User>(registrationUser);
 
 			var (hash, salt) = _passwordHash.HashPassword(registrationUser.Password);
 
@@ -62,7 +70,8 @@ namespace Infrastructure.Services
 
 			await _authRepository.AddAsync(user);
 
-			return this._mapper.Map<RegistrationResponseDto>(user);
+			_logger.LogInformation("User {UserName} registered successfully", user.UserName);
+			return _mapper.Map<RegistrationResponseDto>(user);
 		}
 	}
 }

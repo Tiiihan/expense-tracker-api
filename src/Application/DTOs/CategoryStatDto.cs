@@ -8,7 +8,7 @@ namespace Application.DTOs
 {
 	public class CategoryStatDto
 	{
-		public string CategoryName { get; set; }
+		public string CategoryName { get; set; } = null!;
 		public decimal TotalAmount { get; set; }
 	}
 }

@@ -1,5 +1,5 @@
 ﻿using Application.Abstractions.Services;
-using Infrastructure.Services;
+using Application.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;

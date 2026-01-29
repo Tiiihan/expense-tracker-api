@@ -16,6 +16,6 @@ namespace Application.DTOs
 		public DateTime ExpenseDate { get; set; }
 
 		[Required]
-		public string CategoryName { get; set; }
+		public string CategoryName { get; set; } = null!;
 	}
 }

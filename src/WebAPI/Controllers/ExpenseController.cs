@@ -3,7 +3,7 @@ using Application.Abstractions.Services;
 using Application.DTOs;
 using Domain.Entity;
 using Infrastructure;
-using Infrastructure.Services;
+using Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;

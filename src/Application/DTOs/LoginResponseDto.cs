@@ -8,7 +8,7 @@ namespace Application.DTOs
 {
 	public class LoginResponseDto
 	{
-		public string UserName { get; set; }
-		public string JWTToken { get; set; }
+		public string UserName { get; set; } = null!;
+		public string JWTToken { get; set; } = null!;
 	}
 }
