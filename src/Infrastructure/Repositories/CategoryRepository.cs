@@ -23,5 +23,9 @@ namespace Infrastructure.Repositories
 		{
 			return await _context.Categories.AsNoTracking().FirstOrDefaultAsync(c => c.UserId == userId && c.CategoryName == categoryName);
 		}
+
+		public async Task<IEnumerable<Category>> GetAllAsync(Guid userId) {
+			return await _context.Categories.AsNoTracking().Where(c => c.UserId == userId).ToListAsync();
+		}
 	}
 }

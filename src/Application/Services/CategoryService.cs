@@ -22,6 +22,12 @@ namespace Application.Services
 			_mapper = mapper;
 		}
 
+		public async Task<IEnumerable<CategoryResponseDto>> GetAllAsync(Guid userId) {
+			var categories = await _repository.GetAllAsync(userId);
+
+			return _mapper.Map<IEnumerable<CategoryResponseDto>>(categories);
+		}
+
 		public async Task<CategoryResponseDto> CreateAsync(CategoryDto dto, Guid userId)
 		{
 			var existing = await _repository.GetByNameAsync(dto.CategoryName, userId);

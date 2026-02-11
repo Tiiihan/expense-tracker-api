@@ -21,6 +21,13 @@ namespace WebAPI.Controllers
 			_userContext = userContext;
 		}
 
+		[HttpGet]
+		[Authorize]
+		public async Task<IActionResult> GetAllCategoriesAsync() 
+		{
+			return Ok(await _categoryService.GetAllAsync(_userContext.UserId));
+		}
+
 		[HttpPost]
 		[Authorize]
 		public async Task<IActionResult> CreateCategory([FromBody] CategoryDto dto)

@@ -9,6 +9,7 @@ namespace Application.Abstractions.Services
 {
 	public interface ICategoryService
 	{
+		Task<IEnumerable<CategoryResponseDto>> GetAllAsync(Guid userId);
 		Task<CategoryResponseDto> CreateAsync(CategoryDto dto, Guid userId);
 		Task DeleteAsync(Guid categoryId, Guid userId);
 	}
