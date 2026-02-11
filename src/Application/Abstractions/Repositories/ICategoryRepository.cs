@@ -12,5 +12,6 @@ namespace Application.Abstractions.Repositories
 		Task<Category?> GetByIdAsync(Guid id, Guid userId);
 		Task<Category?> GetByNameAsync(string categoryName, Guid userId);
 		Task<IEnumerable<Category>> GetAllAsync(Guid userId);
+		Task<bool> HasExpensesAsync(Guid categoryId, Guid userId);
 	}
 }

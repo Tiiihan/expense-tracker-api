@@ -48,8 +48,10 @@ namespace Application.Services
 			var category = await _repository.GetByIdAsync(categoryId, userId) ??
 				throw new InvalidOperationException("There is no such category");
 
-			if (category.UserId != userId)
-				throw new UnauthorizedAccessException("You have no access");
+			var hasExpenses = await _repository.HasExpensesAsync(categoryId, userId);
+
+			if (hasExpenses)
+				throw new InvalidOperationException("You can not delete category, If it has expense.");
 
 			await _repository.RemoveAsync(category);
 		}

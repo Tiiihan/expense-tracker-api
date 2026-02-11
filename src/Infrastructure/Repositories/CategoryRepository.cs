@@ -27,5 +27,10 @@ namespace Infrastructure.Repositories
 		public async Task<IEnumerable<Category>> GetAllAsync(Guid userId) {
 			return await _context.Categories.AsNoTracking().Where(c => c.UserId == userId).ToListAsync();
 		}
+
+		public async Task<bool> HasExpensesAsync(Guid categoryId, Guid userId)
+		{
+			return await _context.Expenses.AnyAsync(c => c.CategoryId == categoryId && c.UserId == userId);
+		}
 	}
 }
